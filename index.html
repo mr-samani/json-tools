@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JSON Formatter & Validator</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 30px 16px;
+  background: #101827;
+  color: #e5e7eb;
+  font-family: Tahoma, Arial, sans-serif;
+}
+.container {
+  max-width: 850px;
+  margin: auto;
+}
+h1 { color: #60a5fa; }
+p { color: #9ca3af; line-height: 1.8; }
+textarea {
+  width: 100%;
+  min-height: 260px;
+  padding: 16px;
+  background: #080f1c;
+  color: #a7f3d0;
+  border: 1px solid #374151;
+  border-radius: 10px;
+  font: 14px monospace;
+  direction: ltr;
+  resize: vertical;
+}
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 15px 0;
+}
+button {
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  background: #2563eb;
+  color: white;
+  font-size: 14px;
+}
+button:hover { background: #1d4ed8; }
+.secondary { background: #374151; }
+#status {
+  padding: 12px;
+  border-radius: 8px;
+  margin: 12px 0;
+  min-height: 42px;
+}
+.success { background: #064e3b; color: #a7f3d0; }
+.error { background: #7f1d1d; color: #fecaca; }
+footer {
+  margin-top: 25px;
+  color: #6b7280;
+  font-size: 12px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>JSON Formatter & Validator</h1>
+  <p>بررسی صحت، مرتب‌سازی و فشرده‌سازی JSON</p>
+
+  <textarea id="input" placeholder='JSON خود را اینجا وارد کنید...'></textarea>
+
+  <div class="buttons">
+    <button onclick="formatJSON()">مرتب‌سازی JSON</button>
+    <button onclick="minifyJSON()">فشرده‌سازی</button>
+    <button onclick="validateJSON()" class="secondary">بررسی صحت</button>
+    <button onclick="copyOutput()" class="secondary">کپی خروجی</button>
+    <button onclick="clearAll()" class="secondary">پاک کردن</button>
+  </div>
+
+  <div id="status">منتظر دریافت JSON...</div>
+
+  <textarea id="output" readonly
+    placeholder="خروجی اینجا نمایش داده می‌شود..."></textarea>
+
+  <footer>
+    Free JSON Developer Tool | Built with JavaScript
+  </footer>
+</div>
+
+<script>
+const input = document.getElementById("input");
+const output = document.getElementById("output");
+const statusBox = document.getElementById("status");
+
+function getJSON() {
+  return JSON.parse(input.value);
+}
+
+function showStatus(message, type) {
+  statusBox.textContent = message;
+  statusBox.className = type;
+}
+
+function formatJSON() {
+  try {
+    const data = getJSON();
+    output.value = JSON.stringify(data, null, 4);
+    showStatus("JSON با موفقیت مرتب شد.", "success");
+  } catch (error) {
+    showStatus("خطای JSON: " + error.message, "error");
+  }
+}
+
+function minifyJSON() {
+  try {
+    const data = getJSON();
+    output.value = JSON.stringify(data);
+    showStatus("JSON با موفقیت فشرده شد.", "success");
+  } catch (error) {
+    showStatus("خطای JSON: " + error.message, "error");
+  }
+}
+
+function validateJSON() {
+  try {
+    getJSON();
+    showStatus("JSON معتبر است.", "success");
+  } catch (error) {
+    showStatus("JSON نامعتبر است: " + error.message, "error");
+  }
+}
+
+async function copyOutput() {
+  if (!output.value) {
+    showStatus("ابتدا خروجی تولید کنید.", "error");
+    return;
+  }
+
+  try {
+    await navigator.clipboard.writeText(output.value);
+    showStatus("خروجی کپی شد.", "success");
+  } catch (error) {
+    showStatus("کپی خودکار ممکن نشد؛ خروجی را دستی انتخاب کنید.", "error");
+  }
+}
+
+function clearAll() {
+  input.value = "";
+  output.value = "";
+  showStatus("همه اطلاعات پاک شدند.", "");
+}
+</script>
+</body>
+</html>
