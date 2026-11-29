@@ -83,8 +83,7 @@
   <body>
     <div class="container">
       <h1>JSON Formatter & Validator</h1>
-      <p>بررسی صحت، مرتب‌سازی و فشرده‌سازی JSON</p>
-
+      <p>JSON validation, sorting, and compression</p>
       <div
         id="dropZone"
         style="
@@ -95,32 +94,27 @@
           margin-bottom: 12px;
         "
       >
-        فایل JSON را اینجا بکشید یا انتخاب کنید
-
+        Drag or select the JSON file here
         <input type="file" id="fileInput" accept=".json,application/json" />
       </div>
 
-      <textarea
-        id="input"
-        placeholder="JSON خود را اینجا وارد کنید..."
-      ></textarea>
+      <textarea id="input" placeholder="Enter your JSON here..."></textarea>
 
       <p id="fileInfo"></p>
       <div class="buttons">
-        <button onclick="formatJSON()">مرتب‌سازی JSON</button>
-        <button onclick="minifyJSON()">فشرده‌سازی</button>
-        <button onclick="validateJSON()" class="secondary">بررسی صحت</button>
-        <button onclick="copyOutput()" class="secondary">کپی خروجی</button>
-        <button onclick="clearAll()" class="secondary">پاک کردن</button>
-        <button onclick="downloadJSON()">دانلود فایل خروجی</button>
+        <button onclick="formatJSON()">Format JSON</button>
+        <button onclick="minifyJSON()">Minify</button>
+        <button onclick="validateJSON()" class="secondary">Validate</button>
+        <button onclick="copyOutput()" class="secondary">Copy Output</button>
+        <button onclick="clearAll()" class="secondary">Clear</button>
+        <button onclick="downloadJSON()">Download Output File</button>
       </div>
 
-      <div id="status">منتظر دریافت JSON...</div>
-
+      <div id="status">Waiting to receive JSON...</div>
       <textarea
         id="output"
         readonly
-        placeholder="خروجی اینجا نمایش داده می‌شود..."
+        placeholder="Output will be displayed here..."
       ></textarea>
 
       <footer>Free JSON Developer Tool | Built with JavaScript</footer>
@@ -144,9 +138,9 @@
         try {
           const data = getJSON();
           output.value = JSON.stringify(data, null, 4);
-          showStatus("JSON با موفقیت مرتب شد.", "success");
+          showStatus("JSON formatted successfully.", "success");
         } catch (error) {
-          showStatus("خطای JSON: " + error.message, "error");
+          showStatus("JSON error: " + error.message, "error");
         }
       }
 
@@ -154,33 +148,33 @@
         try {
           const data = getJSON();
           output.value = JSON.stringify(data);
-          showStatus("JSON با موفقیت فشرده شد.", "success");
+          showStatus("JSON minified successfully.", "success");
         } catch (error) {
-          showStatus("خطای JSON: " + error.message, "error");
+          showStatus("JSON error: " + error.message, "error");
         }
       }
 
       function validateJSON() {
         try {
           getJSON();
-          showStatus("JSON معتبر است.", "success");
+          showStatus("JSON is valid.", "success");
         } catch (error) {
-          showStatus("JSON نامعتبر است: " + error.message, "error");
+          showStatus("JSON is invalid: " + error.message, "error");
         }
       }
 
       async function copyOutput() {
         if (!output.value) {
-          showStatus("ابتدا خروجی تولید کنید.", "error");
+          showStatus("Generate output first.", "error");
           return;
         }
 
         try {
           await navigator.clipboard.writeText(output.value);
-          showStatus("خروجی کپی شد.", "success");
+          showStatus("Output copied.", "success");
         } catch (error) {
           showStatus(
-            "کپی خودکار ممکن نشد؛ خروجی را دستی انتخاب کنید.",
+            "Automatic copy failed; please select the output manually.",
             "error",
           );
         }
@@ -189,7 +183,7 @@
       function clearAll() {
         input.value = "";
         output.value = "";
-        showStatus("همه اطلاعات پاک شدند.", "");
+        showStatus("All data cleared.", "");
       }
 
       const fileInput = document.getElementById("fileInput");
@@ -198,7 +192,7 @@
 
       function loadFile(file) {
         if (!file || !file.name.toLowerCase().endsWith(".json")) {
-          showStatus("لطفاً فایل JSON انتخاب کنید.", "error");
+          showStatus("Please select a JSON file.", "error");
           return;
         }
 
@@ -208,11 +202,11 @@
           input.value = reader.result;
           fileInfo.textContent = `File: ${file.name} | Size: ${file.size} bytes`;
 
-          showStatus("فایل با موفقیت بارگذاری شد.", "success");
+          showStatus("File loaded successfully.", "success");
         };
 
         reader.onerror = function () {
-          showStatus("خواندن فایل ناموفق بود.", "error");
+          showStatus("Failed to read the file.", "error");
         };
 
         reader.readAsText(file);
@@ -239,7 +233,7 @@
 
       function downloadJSON() {
         if (!output.value) {
-          showStatus("ابتدا JSON را پردازش کنید.", "error");
+          showStatus("Process the JSON first.", "error");
           return;
         }
 
@@ -254,7 +248,7 @@
 
         URL.revokeObjectURL(url);
 
-        showStatus("دانلود فایل آغاز شد.", "success");
+        showStatus("File download started.", "success");
       }
     </script>
   </body>
